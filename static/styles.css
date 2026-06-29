@@ -1,0 +1,228 @@
+:root {
+    --dark-green: #274724;
+    --dark-gray: #878282;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-content {
+    flex: 1;
+}
+
+.custom-navbar {
+    background-color: var(--dark-green);
+    border-bottom: 0px solid #d8c8ae;
+    padding: 1rem 2rem;
+}
+
+.navbar-brand {
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.7rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.navbar-brand:hover {
+    color: #ffffff;
+}
+
+.navbar-nav .nav-link {
+    color: #ffffff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: bold;
+    font-size: 1rem;
+    text-align: right;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #878282;
+}
+
+.navbar-toggler {
+    border-color: var(--dark-gray);
+}
+
+.navbar-toggler-icon {
+    filter: invert(20%);
+}
+
+.info-band {
+    width: 100%;
+    padding: 1rem 0;
+}
+
+.dark-band {
+    background-color: var(--dark-gray);
+    color: #f8f1e8;
+}
+.info-box {
+    padding: 1.5rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* remove the right column border for last column*/
+.info-box:last-child {
+    border-right: none;
+}
+
+.info-box h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.info-box p {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* INDEXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    background-image: url("images/IelasPuseSena.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.58);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    color: white;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.hero-content h1,
+.hero-content p {
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+}
+
+.hero-content h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: white;
+    font-size: 4.5rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Otrais lielais */
+
+.feature-links {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr 1fr;
+    align-items: center;
+    gap: 0;
+    padding: 1rem 3rem;
+}
+
+.feature-image {
+    position: relative;
+    display: block;
+    min-height: 420px;
+    overflow: hidden;
+    color: white;
+    text-decoration: none;
+}
+
+.feature-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+}
+
+.feature-image:hover img {
+    transform: scale(1.05);
+}
+
+.feature-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.feature-caption-right {
+    position: absolute;
+    text-align: right;
+    z-index: 1;
+    left: 2rem;
+    right: 2rem;
+    bottom: 2rem;
+}
+
+.feature-caption-left {
+    position: absolute;
+    text-align: left;
+    z-index: 1;
+    left: 2rem;
+    right: 2rem;
+    bottom: 2rem;
+}
+
+.feature-caption h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.feature-caption p {
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+.feature-text {
+    position: relative;
+    background-color: var(--dark-green);
+    color: #2f3a2f;
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-left: -3rem;
+    margin-right: -3rem;
+    justify-content: center;
+    z-index: 2;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.feature-text h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.feature-text p {
+    line-height: 1.6;
+    margin-bottom: 0;
+    color: white;
+}
+
+/* INDEXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */

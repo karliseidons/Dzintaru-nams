@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+    {% block body %}
+    <section class="about-section">
+        <div class="about-image-frame">
+            <img src="{{ url_for('static', filename='images/IelasPuseZoom.jpeg') }}" alt="Dzintaru nama skats no ielas">
+        </div>
+
+        <div class="about-text">
+            <h2>Nama apskatīšana</h2>
+            <p>
+                Nams atrodas privātīpašumā, tāpēc lūdzam teritorijā neienākt bez iepriekšējas saskaņošanas. 
+                <ul>
+                    <li>Talsi, Kārļa Mīlenbaha iela 37</li>
+                    <li>info@dzintarunams.lv</li>
+                    <li>+371 26156491</li>
+                </ul>
+            </p>
+        </div>
+    </section>
+
+    <section class="about-section about-section-reverse">
+        <div class="about-image-frame">
+            <img src="{{ url_for('static', filename='images/ZeltaAbeleFB.jpg') }}" alt="Dzintaru nama interjers">
+        </div>
+
+        <div class="about-text">
+            <h2>Ekskursijas</h2>
+            <p>
+                Pēc iepriekšējas vienošanās ir pieejamas ekskursijas ar gidu. Tajās iespējams apskatīt ēkas fasādi no visām pusēm,
+                dārzā esošo pils maketu un Kārļa Sūniņa iekštelpu gleznojumus.
+            </p>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-image-frame">
+            <img src="{{ url_for('static', filename='images/SetasRemonts1.jpeg') }}" alt="Dzintaru nama detaļa">
+        </div>
+
+        <div class="about-text">
+            <h2>Nams šodien</h2>
+            <p>
+                Nams ir pieredzējis trīs dažādus okupācijas periodus un devis patvērumu vairāk nekā 13 ģimenēm. 
+                Šo vēstures līkloču dēļ ēkas pašreizējais stāvoklis ir salīdzinoši smags, tomēr pēdējos gados nams 
+                soli pa solim tiek restaurēts ar vīziju atgriezt tam tā kādreizējo spožumu.
+            </p>
+        </div>
+    </section>
+</section>
+    {% endblock %}

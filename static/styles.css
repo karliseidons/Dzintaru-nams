@@ -1,6 +1,6 @@
 :root {
-    --dark-green: #274724;
-    --dark-gray: #878282;
+    --dark-green: #213420;
+    --dark-gray: #4d4a4a;
 }
 
 html,
@@ -20,14 +20,13 @@ body {
 
 .custom-navbar {
     background-color: var(--dark-green);
-    border-bottom: 0px solid #d8c8ae;
     padding: 1rem 2rem;
 }
 
 .navbar-brand {
     color: #ffffff;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.7rem;
+    font-size: 2rem;
     font-weight: bold;
     letter-spacing: 0.5px;
 }
@@ -40,7 +39,7 @@ body {
     color: #ffffff;
     font-family: Georgia, "Times New Roman", serif;
     font-weight: bold;
-    font-size: 1rem;
+    font-size: 1.3rem;
     text-align: right;
 }
 
@@ -70,7 +69,6 @@ body {
     border-right: 1px solid rgba(255, 255, 255, 0.35);
 }
 
-/* remove the right column border for last column*/
 .info-box:last-child {
     border-right: none;
 }
@@ -140,13 +138,13 @@ body {
     grid-template-columns: 1fr 0.8fr 1fr;
     align-items: center;
     gap: 0;
-    padding: 1rem 3rem;
+    padding: 1rem 2rem;
 }
 
 .feature-image {
     position: relative;
     display: block;
-    min-height: 420px;
+    height: 460px;
     overflow: hidden;
     color: white;
     text-decoration: none;
@@ -154,7 +152,7 @@ body {
 
 .feature-image img {
     width: 100%;
-    height: 420px;
+    height: 460px;
     object-fit: cover;
     display: block;
 }
@@ -225,4 +223,454 @@ body {
     color: white;
 }
 
+/* Apskatisanas hero */
+
+.apskatisana-hero {
+    position: relative;
+    min-height: 60vh;
+    background-image: url("/static/images/SetasPuseMans.jpeg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.apskatisana-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.58);
+}
+
+.apskatisana-hero-content {
+    position: relative;
+    z-index: 1;
+    color: white;
+    max-width: 700px;
+    padding: 2rem;
+}
+
+.apskatisana-hero-content h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+}
+
+.apskatisana-hero-content p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.apskatisana-hero-button {
+    display: inline-block;
+    padding: 0.9rem 1.4rem;
+    background-color: var(--dark-green);
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    border: 1px solid var(--dark-green);
+}
+
+.apskatisana-hero-button:hover {
+    background-color: rgb(20, 45, 29);
+    color: white;
+}
 /* INDEXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
+
+/* ABOUTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT */
+
+.about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 2rem;
+}
+
+.about-section-reverse .about-image-frame {
+    order: 2;
+}
+
+.about-section-reverse .about-text {
+    order: 1;
+}
+
+.about-image-frame {
+    border-left: 6px solid var(--dark-green);
+    padding-left: 1rem;
+}
+
+.about-section-reverse .about-image-frame {
+    border-left: none;
+    padding-left: 0;
+
+    border-right: 6px solid var(--dark-green);
+    padding-right: 1rem;
+}
+
+.about-image-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.18);
+}
+
+.about-text h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.about-text p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+/* GALLERYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY*/
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.gallery-card {
+    background-color: white;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-card-text {
+    padding: 1.5rem;
+}
+
+.gallery-date {
+    color: var(--dark-green);
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.gallery-card h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.gallery-card p {
+    line-height: 1.6;
+}
+
+/* Fullscreen gallery viewer*/
+
+.gallery-clickable-image {
+    cursor: pointer;
+}
+
+.image-lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.92);
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.image-lightbox.is-open {
+    display: flex;
+}
+
+.lightbox-image {
+    max-width: 96vw;
+    max-height: 92vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 3rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 10000;
+}
+
+/* Gallery filter */
+
+.gallery-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 3rem 0rem;
+}
+
+.gallery-toolbar h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 3rem;
+    margin: 0;
+}
+
+.gallery-filter-form {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.gallery-filter-form select,
+.gallery-filter-form button {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #cccccc;
+    background-color: white;
+    font-size: 0.95rem;
+}
+
+.gallery-filter-form button {
+    background-color: var(--dark-green);
+    color: white;
+    border-color: var(--dark-green);
+    cursor: pointer;
+}
+
+.form-error {
+    color: red;
+    text-align: center;
+    font-weight: bold;
+    font-size: xx-large;
+}
+
+/* Hide mobile version on desktop */
+.feature-mobile-caption {
+    display: none;
+}
+
+/* MOBILEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE*/
+@media (max-width: 768px) {
+    /* NAVBAR */
+    .custom-navbar {
+        padding: 0.75rem 1.25rem;
+    }
+
+    .custom-navbar .container-fluid {
+        position: relative;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .navbar-brand {
+        font-size: 1.5rem;
+    }
+
+    .navbar-collapse {
+        position: absolute;
+        top: 100%;
+        left: -1.25rem;
+        right: -1.25rem;
+        background-color: var(--dark-green);
+        padding: 1rem 1.5rem 1.5rem;
+        z-index: 1000;
+    }
+
+    .navbar-nav {
+        margin: 0 !important;
+        align-items: center;
+    }
+
+    .navbar-nav .nav-link {
+        text-align: center;
+        padding: 0.6rem 0;
+    }
+
+    /* ABOUT */
+    .about-intro {
+        padding: 3rem 1.5rem 2rem;
+        text-align: left;
+    }
+
+    .about-intro h1 {
+        font-size: 2.3rem;
+    }
+
+    .about-section {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 3rem 1.5rem;
+    }
+
+    .about-section-reverse .about-image-frame {
+        order: 1;
+    }
+
+    .about-section-reverse .about-text {
+        order: 2;
+    }
+
+    .about-text h2 {
+        font-size: 1.8rem;
+    }
+
+    /* HERO */
+    .hero-content h1 {
+        font-size: 2.6rem;
+    }
+
+    /* INDEX FEATURE LINKS */
+    .feature-links {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+    }
+
+    .feature-text {
+        order: 1;
+    }
+
+    .feature-left {
+        order: 2;
+    }
+
+    .feature-right {
+        order: 3;
+    }
+
+    .feature-image {
+        height: 280px;
+    }
+
+    .feature-image img {
+        height: 280px;
+    }
+
+    .feature-image::after {
+        display: none;
+    }
+
+    .feature-caption-left,
+    .feature-caption-right {
+        display: none;
+    }
+
+    .feature-mobile-caption {
+        display: block;
+        text-align: center;
+        padding: 1.5rem 1.5rem 2.5rem;
+        background-color: white;
+    }
+
+    .feature-mobile-caption h3 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.6rem;
+        margin-bottom: 0.75rem;
+        color: var(--dark-green);
+    }
+
+    .feature-mobile-caption p {
+        line-height: 1.6;
+        margin-bottom: 1.25rem;
+        color: #333;
+    }
+
+    .feature-cta {
+        display: inline-block;
+        padding: 0.7rem 1.4rem;
+        background-color: var(--dark-green);
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        border: 1px solid var(--dark-green);
+    }
+
+    .feature-cta:hover {
+        background-color: rgb(20, 45, 29);
+        color: white;
+    }
+
+    .feature-text {
+        margin-left: 0;
+        margin-right: 0;
+        padding: 2rem 1.5rem;
+    }
+
+    /* APSKATĪŠANA HERO */
+    .apskatisana-hero-content h2 {
+        font-size: 1.9rem;
+    }
+
+    .apskatisana-hero-content p {
+        font-size: 1rem;
+    }
+
+    /* GALLERY GRID */
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 2rem 1.5rem;
+    }
+
+    /* GALLERY TOOLBAR / FILTERS */
+    .gallery-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        padding: 1.5rem 1.5rem 0;
+    }
+
+    .gallery-toolbar h1 {
+        font-size: 2rem;
+    }
+
+    .gallery-filter-form {
+        flex-direction: column;
+    }
+
+    .gallery-filter-form select,
+    .gallery-filter-form button {
+        width: 100%;
+    }
+
+    /* LIGHTBOX */
+    .lightbox-close {
+        top: 0.5rem;
+        right: 1rem;
+        font-size: 2.2rem;
+    }
+
+    /* ADMIN FORM TEXTAREA */
+    .admin-form textarea {
+        width: 100% !important;
+        height: 200px !important;
+    }
+}
+
+
+/* Tablets */
+@media (max-width: 992px) and (min-width: 769px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

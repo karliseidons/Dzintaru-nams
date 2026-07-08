@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<section class="admin-page">
+    <h1>Galerijas pārvaldīšana</h1>
+
+    <p>
+        <a href="{{ url_for('admin_gallery_new') }}">Pievienot jaunu attēlu</a>
+        |
+        <a href="{{ url_for('admin_logout') }}">Iziet</a>
+    </p>
+    <section class="gallery-grid">
+        {% for item in items %}
+            <article class="gallery-card">
+                <img src="{{ url_for('static', filename='uploads/' ~ item['image_filename']) }}" alt="{{ item['title'] }}">
+
+                <!-- loop through all pictures adding a delete option for each -->
+                <div>
+                    <h2>{{ item["title"] }}</h2>
+                    <p>{{ item["photo_date"] }}</p>
+                    <p>{{ item["category"] }}</p>
+                    <p>{{ item["description"] }}</p>
+
+                    <!-- delete confirmation with built in JS confirm function -->
+                    <form method="post" action="{{ url_for('admin_gallery_delete', item_id=item['id']) }}">
+                        <button type="submit" onclick="return confirm('Vai tiešām dzēst?')">Dzēst</button>
+                    </form>
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+</section>
+{% endblock %}

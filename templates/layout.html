@@ -2,6 +2,9 @@
 
 <html lang="en">
     <head>
+        <!-- meta for mobile -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
         <!-- url_for instead of just directly linking bc that's more flexible -->
@@ -21,6 +24,9 @@
                     <!-- ms-auto = margin start auto, justifies the links to the right -->
                     <div class="navbar-nav ms-auto">
                     <a class="nav-link" href="{{ url_for('home') }}">SĀKUMS</a>
+                    <a class="nav-link" href="{{ url_for('vesture') }}">VĒSTURE</a>
+                    <a class="nav-link" href="{{ url_for('galerija') }}">GALERIJA</a>
+                    <a class="nav-link" href="{{ url_for('apskatisana') }}">NAMS MŪSDIENĀS</a>
                     </div>
                 </div>
             </div>
@@ -43,10 +49,6 @@
                         <p>+371 26156491</p>
                     </div>
 
-                    <div class="col-md-6 info-box">
-                        <h2>Nama apskatīšana</h2>
-                        <p>Nams atrodas privātīpašumā, tomēr tā priekšējo fasādi iespējams apskatīt no Kārļa Mīlenbaha ielas. Iepriekš sazinoties caur kontakttālruni vai e-pastu, ir iespējams veikt nama iekštelpu ekskursiju gida pavadībā.</p>
-                    </div>
                 </div>
             </div>
         </section>

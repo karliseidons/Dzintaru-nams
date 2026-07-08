@@ -1,0 +1,100 @@
+{% extends "layout.html" %}
+
+    {% block body %}
+    <section class="gallery-toolbar">
+        <h1></h1>
+
+        
+        <form class="gallery-filter-form" method="get" action="{{ url_for('galerija') }}">
+            <!-- select menu which flask reads from -->
+            <select name="category">
+                <option value="">Visas kategorijas</option>
+                <!-- value gets sent to flask, if selected category keeps the category selected after the page reloads -->
+                <option value="Arpuse" {% if selected_category == "Arpuse" %}selected{% endif %}>Ārpuse</option>
+                <option value="Interjers" {% if selected_category == "Interjers" %}selected{% endif %}>Interjers</option>
+                <option value="Notikumi" {% if selected_category == "Notikumi" %}selected{% endif %}>Notikumi</option>
+            </select>
+
+            <select name="sort">
+                <option value="desc" {% if selected_sort == "desc" %}selected{% endif %}>Jaunākie sākumā</option>
+                <option value="asc" {% if selected_sort == "asc" %}selected{% endif %}>Vecākie sākumā</option>
+            </select>
+
+            <button type="submit">Filtrēt</button>
+        </form>
+    </section>
+
+        <section class="gallery-grid">
+            {% for item in items %}
+                <!-- create a card for each photo -->
+                <article class="gallery-card">
+                    <!-- display all the content from the passed in list of dicts -->
+                    <img
+                        class="gallery-clickable-image"
+                        src="{{ url_for('static', filename='uploads/' ~ item['image_filename']) }}"
+                        alt="{{ item['title'] }}"
+                        data-title="{{ item['title'] }}"
+                        data-description="{{ item['description'] }}"
+                    >
+
+                    <div class="gallery-card-text">
+                        <p class="gallery-date">{{ item["photo_date"] }}</p>
+                        <h2>{{ item["title"] }}</h2>
+                        <p>{{ item["description"] }}</p>
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+
+        <!-- imageLightbox is the fullscreen element and lightboxImage is the fullscreen image itself-->
+        <div class="image-lightbox" id="imageLightbox">
+            <!-- close button. &times is the x symbol -->
+            <button class="lightbox-close" id="lightboxClose" type="button">&times;</button>
+
+            <!-- fullscreen image. only gets created after user clicks and JS populates it -->
+            <img id="lightboxImage" class="lightbox-image" src="" alt="">
+        </div>
+
+        <!-- JS event listener to open up photo in fullscreen-->
+        <script>
+            // assign each of the lightbox elements to a variable
+            const lightbox = document.querySelector("#imageLightbox");
+            const lightboxImage = document.querySelector("#lightboxImage");
+            const closeButton = document.querySelector("#lightboxClose");
+            // . means look for a class. Look for all items with the clickable image class
+            const galleryImages = document.querySelectorAll(".gallery-clickable-image");
+
+            // loop through all images, temporarily assigning 'image' to each
+            galleryImages.forEach(function(image) {
+                // if an image is clicked
+                image.addEventListener("click", function() {
+                    // assign the fullscreen image the same data as the clicked image
+                    lightboxImage.src = image.src;
+                    lightboxImage.alt = image.alt;
+                    // assign it an is open class. In css image-lightbox has display = none but
+                    // image-lightbox.is-open has a display = flex
+                    lightbox.classList.add("is-open");
+                });
+            });
+
+            // if closebutton is clicked
+            closeButton.addEventListener("click", function() {
+                // remove open status
+                lightbox.classList.remove("is-open");
+            });
+
+            // if dark background is clicked
+            lightbox.addEventListener("click", function(event) {
+                if (event.target === lightbox) {
+                    lightbox.classList.remove("is-open");
+                }
+            });
+
+            // escape key
+            document.addEventListener("keydown", function(event) {
+                if (event.key === "Escape") {
+                    lightbox.classList.remove("is-open");
+                }
+            });
+        </script>
+    {% endblock %}

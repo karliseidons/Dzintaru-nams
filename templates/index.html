@@ -10,26 +10,51 @@
     </section>
 
 <section class="feature-links">
-        <!-- Make the picture clickable-->
-        <a href="{{ url_for('vesture') }}" class="feature-image feature-left">
-            <img src="{{ url_for('static', filename='images/SetasPuseMans.jpeg') }}" alt="Dzintaru nams mūsdienās">
+    <div class="feature-card feature-left">
+        <a href="{{ url_for('vesture') }}" class="feature-image">
+            <img src="{{ url_for('static', filename='images/SunsRatos.jpg') }}" alt="Dzintaru nams mūsdienās">
             <div class="feature-caption-left">
                 <h3>Vēsture</h3>
                 <p>Teju simts gadus vecā nama vēsture sevī glabā patstāvošu latviskuma garu.</p>
             </div>
         </a>
+        <div class="feature-mobile-caption">
+            <h3>Vēsture</h3>
+            <p>Teju simts gadus vecā nama vēsture sevī glabā patstāvošu latviskuma garu.</p>
+            <a href="{{ url_for('vesture') }}" class="feature-cta">Uzzināt vairāk</a>
+        </div>
+    </div>
 
     <div class="feature-text">
         <h2>Unikāls nams, kas savij vēsturi ar mākslu</h2>
     </div>
 
-    <a href="{{ url_for('galerija') }}" class="feature-image feature-right">
-        <img src="{{ url_for('static', filename='images/SpriditisSturisFB.jpg') }}" alt="Apgleznots nama stūris">
-        <div class="feature-caption-right">
+    <div class="feature-card feature-right">
+        <a href="{{ url_for('galerija') }}" class="feature-image">
+            <img src="{{ url_for('static', filename='images/SpriditisSturisFB.jpg') }}" alt="Apgleznots nama stūris">
+            <div class="feature-caption-right">
+                <h3>Galerija</h3>
+                <p>Namā tiek apvienoti spilgti Kārļa Sūniņa latviešu pasaku gleznojumi ar elegantiem art deko motīviem.</p>
+            </div>
+        </a>
+        <div class="feature-mobile-caption">
             <h3>Galerija</h3>
             <p>Namā tiek apvienoti spilgti Kārļa Sūniņa latviešu pasaku gleznojumi ar elegantiem art deko motīviem.</p>
+            <a href="{{ url_for('galerija') }}" class="feature-cta">Uzzināt vairāk</a>
         </div>
-    </a>
+    </div>
+</section>
+
+<section class="apskatisana-hero">
+    <div class="apskatisana-hero-overlay"></div>
+
+    <div class="apskatisana-hero-content">
+        <h2>Nams mūsdienās</h2>
+        <p>
+            Uzziniet vairāk par namu mūsdienās un iespējām to apskatīt.
+        </p>
+        <a href="{{ url_for('apskatisana') }}" class="apskatisana-hero-button">Uzzināt vairāk</a>
+    </div>
 </section>
     {% endblock %}
 

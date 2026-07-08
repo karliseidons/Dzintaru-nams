@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<section class="admin-page">
+    <h1>Pievienot attēlu galerijai</h1>
+
+    {% if error %}
+        <p class="form-error">{{ error }}</p>
+    {% endif %}
+
+    <!-- multipart data means there are different data types submmitted -->
+    <form method="post" enctype="multipart/form-data" class="admin-form">
+        <p>
+            <label>Nosaukums</label>
+            <input type="text" name="title" required>
+        </p>
+        <p>
+            <label>Apraksts</label>
+            <textarea name="description" required style="width: 50%; height: 300px;"></textarea>
+        </p>
+        <p>
+            <label>Datums</label>
+            <input type="date" name="photo_date" required>
+        </p>
+        <p>
+            <label>Kategorija</label>
+            <select name="category" required>
+                <option value="">Izvēlies</option>
+                <option value="Arpuse">Ārpuse</option>
+                <option value="Interjers">Interjers</option>
+                <option value="Notikumi">Notikumi</option>
+            </select>
+        </p>
+
+        <p>
+            <label>Attēls</label>
+            <input type="file" name="image" accept="image/*" required>
+        </p>
+        <button type="submit">Saglabāt</button>
+    </form>
+</section>
+{% endblock %}

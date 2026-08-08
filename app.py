@@ -1,3 +1,6 @@
+## I used ChatGPT to check a lot of the logic here and also help with complicated 
+## functions/concepts which I had no prior experience with, such as decorators etc.
+## Of course, I understand 100% of the code I've written here.
 import os
 ## import sqlite so that the flask app can read the db's
 import sqlite3
@@ -13,7 +16,8 @@ app = Flask(__name__)
 
 app.secret_key = "SisVelakJanomaina"
 
-## specify admin panel gallery upload consts
+## specify admin panel gallery upload consts. For now UPLOAD_FOLDER just consists of
+## a string which will later be inserted into a filepath
 UPLOAD_FOLDER = "static/uploads"
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
 
@@ -165,7 +169,7 @@ def admin_gallery_new():
         if not title or not description or not photo_date or not category or not image:
             return render_template("admin_gallery_new.html", error="Visi lauki ir obligāti")
 
-
+        ## date check
         try:
             date = datetime.strptime(photo_date, "%Y-%m-%d")
         except ValueError:
@@ -180,6 +184,7 @@ def admin_gallery_new():
                 "admin_gallery_new.html",
                 error="Nederīgs gads!"
             )
+        ## format check
         if not allowed_file(image.filename):
             return render_template("admin_gallery_new.html", error="Atļauti tikai PNG, JPG, JPEG vai WEBP faili")
 

@@ -2,9 +2,9 @@
 
     {% block body %}
     <section class="gallery-toolbar">
+        <!-- Heading shifts filter options to the right side of the scren, I like that look better -->
         <h1></h1>
 
-        
         <form class="gallery-filter-form" method="get" action="{{ url_for('galerija') }}">
             <!-- select menu which flask reads from -->
             <select name="category">
@@ -55,7 +55,7 @@
             <img id="lightboxImage" class="lightbox-image" src="" alt="">
         </div>
 
-        <!-- JS event listener to open up photo in fullscreen-->
+        <!-- JS event listener to open up photo in fullscreen. All of this was ChatGPT.-->
         <script>
             // assign each of the lightbox elements to a variable
             const lightbox = document.querySelector("#imageLightbox");

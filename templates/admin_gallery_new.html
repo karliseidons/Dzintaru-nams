@@ -10,6 +10,7 @@
 
     <!-- multipart data means there are different data types submmitted -->
     <form method="post" enctype="multipart/form-data" class="admin-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <p>
             <label>Nosaukums</label>
             <input type="text" name="title" required>

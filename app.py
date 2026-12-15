@@ -2,28 +2,68 @@
 ## functions/concepts which I had no prior experience with, such as decorators etc.
 ## Of course, I understand 100% of the code I've written here.
 import os
+import hmac
+import time
 ## import sqlite so that the flask app can read the db's
 import sqlite3
 ## g is a special Flask object for storing temporary data during one request
-from flask import Flask, render_template, g, request, redirect, url_for, session
-from datetime import datetime
+from flask import Flask, render_template, g, request, redirect, url_for, session, abort
+from datetime import datetime, timedelta
 from functools import wraps
 from werkzeug.utils import secure_filename
 from werkzeug.security import check_password_hash
+from flask_wtf.csrf import CSRFProtect
+from dotenv import load_dotenv
 
+## read secrets from the .env file (which is NOT uploaded to GitHub)
+load_dotenv()
 
 app = Flask(__name__)
 
-app.secret_key = "SisVelakJanomaina"
+## SECURITY: the secret key signs the login cookie. If someone knows it, they can fake being
+## logged in, so it must never be in the code. It comes from the .env file / the host's settings.
+app.secret_key = os.environ.get("SECRET_KEY")
+if not app.secret_key:
+    raise RuntimeError("SECRET_KEY is missing. Copy .env.example to .env and fill it in.")
+
+app.config.update(
+    ## the browser won't let JavaScript read the login cookie
+    SESSION_COOKIE_HTTPONLY=True,
+    ## other websites can't send the login cookie along with their requests
+    SESSION_COOKIE_SAMESITE="Lax",
+    ## only send the cookie over https (turned off locally, since localhost is plain http)
+    SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE", "1") == "1",
+    ## admin gets logged out automatically after 2 hours
+    PERMANENT_SESSION_LIFETIME=timedelta(hours=2),
+    ## refuse uploads bigger than 10 MB
+    MAX_CONTENT_LENGTH=10 * 1024 * 1024,
+)
+
+## adds a hidden token to every form so other sites can't submit forms as the admin (CSRF)
+csrf = CSRFProtect(app)
 
 ## specify admin panel gallery upload consts. For now UPLOAD_FOLDER just consists of
 ## a string which will later be inserted into a filepath
 UPLOAD_FOLDER = "static/uploads"
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
 
-## specify admin panel user and pw
-ADMIN_USERNAME = "Hugo"
-ADMIN_PASSWORD_HASH = "scrypt:32768:8:1$z8a4VCagpPQf8WyA$d7dfc28685bc8b090622fbb921cfc8dfbd246ea63c0ee1cf453e6f7584a9460cbc3c27ddff7665e9cf4e7c1abe6eb725d255266bc9db497ba5cce1664aeb331d"
+## admin user and password hash also come from .env, not from the code
+ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "")
+ADMIN_PASSWORD_HASH = os.environ.get("ADMIN_PASSWORD_HASH", "")
+
+## simple brute force protection: after 5 wrong logins from one IP, wait 15 minutes
+MAX_FAILED_LOGINS = 5
+LOCKOUT_SECONDS = 15 * 60
+failed_logins = {}
+
+
+@app.after_request
+def security_headers(response):
+    ## don't let browsers guess file types, and don't let other sites put this site in a frame
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "same-origin"
+    return response
 
 
 ## allowed file function
@@ -56,7 +96,7 @@ def vesture():
     return render_template("vesture.html")
 
 ## store the db in a variable
-GALLERY = "gallery.db"
+GALLERY = os.path.join(app.root_path, "gallery.db")
 
 def get_db():
     ## check if a database connection has already been made
@@ -126,19 +166,37 @@ def apskatisana():
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
     if request.method == "POST":
-        username = request.form.get("username")
-        password = request.form.get("password")
+        ip = request.remote_addr or "unknown"
+        count, first_fail = failed_logins.get(ip, (0, time.time()))
+        ## forget old failures once the lockout time has passed
+        if time.time() - first_fail > LOCKOUT_SECONDS:
+            count, first_fail = 0, time.time()
+        if count >= MAX_FAILED_LOGINS:
+            return render_template("admin_login.html", error="Pārāk daudz mēģinājumu. Mēģini vēlāk."), 429
 
-        if username == ADMIN_USERNAME and check_password_hash(ADMIN_PASSWORD_HASH, password):
+        username = request.form.get("username", "")
+        password = request.form.get("password", "")
+
+        ## compare_digest compares in constant time, so the response time doesn't leak anything
+        username_ok = bool(ADMIN_USERNAME) and hmac.compare_digest(username, ADMIN_USERNAME)
+        password_ok = bool(ADMIN_PASSWORD_HASH) and check_password_hash(ADMIN_PASSWORD_HASH, password)
+
+        if username_ok and password_ok:
+            failed_logins.pop(ip, None)
+            ## start a fresh session on login
+            session.clear()
+            session.permanent = True
             session["admin_logged_in"] = True
             return redirect(url_for("admin_gallery"))
 
+        failed_logins[ip] = (count + 1, first_fail)
         return render_template("admin_login.html", error="Nepareizs lietotājvārds vai parole")
 
     return render_template("admin_login.html")
 
 
-@app.route("/admin/logout")
+## logout is a POST (a button), so another site can't log the admin out with a hidden link
+@app.route("/admin/logout", methods=["POST"])
 def admin_logout():
     session.clear()
     return redirect(url_for("home"))
@@ -218,10 +276,20 @@ def admin_gallery_new():
 def admin_gallery_delete(item_id):
     db = get_db()
 
+    row = db.execute("SELECT image_filename FROM gallery_items WHERE id = ?", [item_id]).fetchone()
+    if row is None:
+        abort(404)
+
     db.execute("DELETE FROM gallery_items WHERE id = ?", [item_id])
     db.commit()
+
+    ## also delete the image file itself (basename makes sure it stays inside the uploads folder)
+    path = os.path.join(app.root_path, UPLOAD_FOLDER, os.path.basename(row["image_filename"]))
+    if os.path.isfile(path):
+        os.remove(path)
 
     return redirect(url_for("admin_gallery"))
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    ## debug mode only if FLASK_DEBUG=1 in .env. Never turn it on for the public site.
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")

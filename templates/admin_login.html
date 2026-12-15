@@ -10,6 +10,7 @@
     {% endif %}
 
     <form method="post" class="admin-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <label>Lietotājvārds</label>
         <input type="text" name="username" required>
 

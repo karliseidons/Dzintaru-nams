@@ -6,9 +6,12 @@
 
     <p>
         <a href="{{ url_for('admin_gallery_new') }}">Pievienot jaunu attēlu</a>
-        |
-        <a href="{{ url_for('admin_logout') }}">Iziet</a>
     </p>
+    <!-- logout is a small form (POST) so other sites can't log the admin out with a link -->
+    <form method="post" action="{{ url_for('admin_logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Iziet</button>
+    </form>
     <section class="gallery-grid">
         {% for item in items %}
             <article class="gallery-card">
@@ -23,6 +26,7 @@
 
                     <!-- delete confirmation with built in JS confirm function -->
                     <form method="post" action="{{ url_for('admin_gallery_delete', item_id=item['id']) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" onclick="return confirm('Vai tiešām dzēst?')">Dzēst</button>
                     </form>
                 </div>

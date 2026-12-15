@@ -1,5 +1,4 @@
 # Informative website for a historic house
-### Video Demo:[https://youtu.be/ktmUDnhKlxI]
 #### Description:
 This web app functions as an informative site giving all relevant information on a specific historic house in Latvia.
 The goal of the project was to create a website which could actually be used by the owners of the house in the future. Rather than simply displaying information, I wanted the website to be easy to update without having to edit any code. This is why I decided to build an admin panel with support for uploading and deleting gallery images. The gallery then updates automatically based on the contents of the database. 
